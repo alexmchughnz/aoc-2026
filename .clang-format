@@ -1,0 +1,8 @@
+# "A style similar to the default Visual Studio formatting style" (as provided by Microsoft's C/C++ extension).
+# Source: https://clang.llvm.org/docs/ClangFormatStyleOptions.html
+UseTab: Never
+IndentWidth: 4
+BreakBeforeBraces: Allman
+AllowShortIfStatementsOnASingleLine: false
+IndentCaseLabels: false
+ColumnLimit: 0
