@@ -1,5 +1,8 @@
 CC      ?= cc
-CFLAGS  ?= -std=c17 -Wall -Wextra -O2 -g
+CFLAGS  ?= -O0 -g
+
+# Shared with clangd.
+COMMON_FLAGS := $(strip $(file < compile_flags.txt))
 FILE    ?= input.txt
 
 DAYS := $(notdir $(basename $(wildcard day*/day*.c)))
@@ -16,8 +19,8 @@ all: $(BINS)
 $(DAYS): $$@/$$@.out
 	cd $@ && ./$@.out
 
-$(BINS): %.out: %.c main.c $(FILE_STAMP)
-	$(CC) $(CFLAGS) -I. -DDAY_N=$(patsubst day%,%,$(notdir $*)) -DINPUT_FILE='"$(FILE)"' -o $@ $(filter %.c,$^)
+$(BINS): %.out: %.c main.c compile_flags.txt $(FILE_STAMP)
+	$(CC) $(COMMON_FLAGS) $(CFLAGS) -DDAY_N=$(patsubst day%,%,$(notdir $*)) -DINPUT_FILE='"$(FILE)"' -o $@ $(filter %.c,$^)
 
 $(FILE_STAMP): FORCE
 	@echo '$(FILE)' | cmp -s - $@ || echo '$(FILE)' > $@
