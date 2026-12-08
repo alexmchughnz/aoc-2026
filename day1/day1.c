@@ -29,5 +29,21 @@ int part_one(void)
 
 int part_two(void)
 {
-    return 0;
+    size_t len = 0;
+    const int *input = load_nums(INPUT_FILE, &len);
+
+    int *ids = NULL;
+    int *counts = NULL;
+    size_t counts_len = array_counts(input, len, &ids, &counts);
+
+    int product = 1;
+    for (size_t _ = 0; _ < IDS_TO_FIND_QTY; _++)
+    {
+        const size_t mode_index = array_argmin(counts, counts_len);
+        product *= ids[mode_index];
+        counts[mode_index] = INT_MAX;
+    }
+
+    free_nums(input);
+    return product;
 }

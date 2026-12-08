@@ -18,6 +18,23 @@ static size_t array_index_of(int target, const int *array, size_t len)
     return index;
 }
 
+static size_t array_argmin(const int *array, size_t len)
+{
+    int current = INT_MAX;
+    size_t current_index = SIZE_MAX;
+
+    for (size_t i = 0; i < len; i++)
+    {
+        if (array[i] < current)
+        {
+            current = array[i];
+            current_index = i;
+        }
+    }
+
+    return current_index;
+}
+
 static size_t array_argmax(const int *array, size_t len)
 {
     int current = INT_MIN;
@@ -35,8 +52,8 @@ static size_t array_argmax(const int *array, size_t len)
     return current_index;
 }
 
-static void array_counts(const int *array, size_t len,
-                         int **nums_out, int **counts_out)
+static size_t array_counts(const int *array, size_t len,
+                           int **nums_out, int **counts_out)
 {
     int *const nums = calloc(len, sizeof(*array));
     int *const counts = calloc(len, sizeof(*array));
@@ -60,4 +77,5 @@ static void array_counts(const int *array, size_t len,
 
     *nums_out = nums;
     *counts_out = counts;
+    return free_nums_index;
 }

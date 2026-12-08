@@ -15,5 +15,5 @@ int main(void)
     printf("***Day " STR(DAY_N) "***\n");
     printf("Part One: %d\n", part_one());
     printf("Part Two: %d\n", part_two());
-
+    printf("\n");
 }
