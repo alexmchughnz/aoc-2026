@@ -1,3 +1,5 @@
-*.dSYM/
-*.out
+.DS_Store
 .file.stamp
+
+*.out
+*.dSYM/
