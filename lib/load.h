@@ -17,13 +17,58 @@ static FILE *load(const char *path)
     return fp;
 }
 
-static const int *load_nums(const char *path, size_t *len_out)
+static const char *load_string(const char *path, size_t *len_out)
 {
-    FILE* fp = load(path);
+    FILE *fp = load(path);
 
     unsigned int len = 0;
     unsigned int cap = 64;
-    int *nums = (int*) malloc(cap * sizeof(*nums));
+    char *string = (char *)malloc(cap * sizeof(*string));
+    if (!string)
+    {
+        perror("malloc");
+        exit(EXIT_FAILURE);
+    }
+
+    char c;
+    while (fscanf(fp, "%c", &c) == 1)
+    {
+        if (len == cap)
+        {
+            cap *= 2;
+            char *grown = realloc(string, cap * sizeof *string);
+            if (!grown)
+            {
+                perror("realloc");
+                exit(EXIT_FAILURE);
+            }
+            string = grown;
+        }
+        string[len++] = c;
+    }
+
+    fclose(fp);
+
+    while (len > 0 && (string[len - 1] == '\n'))
+    {
+        len--;
+    }
+    *len_out = len;
+    return string;
+}
+
+static void free_string(const char *string)
+{
+    free((void *)string);
+}
+
+static const int *load_nums(const char *path, size_t *len_out)
+{
+    FILE *fp = load(path);
+
+    unsigned int len = 0;
+    unsigned int cap = 64;
+    int *nums = (int *)malloc(cap * sizeof(*nums));
     if (!nums)
     {
         perror("malloc");
@@ -52,7 +97,7 @@ static const int *load_nums(const char *path, size_t *len_out)
     return nums;
 }
 
-static void free_nums(const int* nums)
+static void free_nums(const int *nums)
 {
-    free((void*)nums);
+    free((void *)nums);
 }

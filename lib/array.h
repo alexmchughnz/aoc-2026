@@ -3,6 +3,8 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+#define ARRAY_LEN(arr) (sizeof(arr) / sizeof(arr[0]))
+
 static size_t array_index_of(int target, const int *array, size_t len)
 {
     size_t index = SIZE_MAX;
